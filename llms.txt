@@ -11,7 +11,7 @@ Technical: single static page, MIT-licensed, installable PWA. The encoder is qrc
 ## Links
 
 - [Generator](https://quickresponse.now/): the app itself
-- [Link a pre-filled code](https://quickresponse.now/?url=https://example.com): `?url=` or `?text=` query parameters prefill the generator
+- [Link a pre-filled code](https://quickresponse.now/#url=https://example.com): `#url=` or `#text=` after the address prefills the generator; the fragment is never sent to the server. The older `?url=` / `?text=` query form still works but does reach the server. Never put passwords or other secrets in a prefill link
 
 ## Related
 

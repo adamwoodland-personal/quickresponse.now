@@ -37,6 +37,26 @@ const v = (name) => {
   const el = els.form.querySelector(`[name="${name}"]`);
   return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : '';
 };
+// Exactly as typed, untrimmed: a Wi-Fi network name or password may begin or end with a
+// space, and the code must carry it or the phone will not join.
+const raw = (name) => {
+  const el = els.form.querySelector(`[name="${name}"]`);
+  return el ? el.value : '';
+};
+const edgeSpace = (s) => /^\s|\s$/.test(s);
+
+// Input the code cannot honestly carry: render() shows the message instead of a code.
+class InputError extends Error {}
+
+// A geo: URI number (RFC 5870 §3.3: optional "-", digits, optional "." and digits - no
+// exponent, no "+") within ±max degrees (§3.4.2: latitude ±90, longitude ±180). A leading
+// "+", ".5" or "5." are read as meant and written the RFC's way; anything else is null.
+function geoNum(s, max) {
+  const m = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(s);
+  if (!m || !(m[2] || m[3])) return null;
+  const out = `${m[1] === '-' ? '-' : ''}${m[2] || '0'}${m[3] ? '.' + m[3] : ''}`;
+  return Math.abs(parseFloat(out)) <= max ? out : null;
+}
 
 // WIFI: and vCard both escape the same set of characters.
 const escWifi  = (s) => s.replace(/([\\;,":])/g, '\\$1');
@@ -57,11 +77,11 @@ const BUILDERS = {
     return /^[a-z][a-z0-9+.-]*:/i.test(t) ? t : 'https://' + t;
   },
   wifi() {
-    const ssid = v('ssid');
+    const ssid = raw('ssid'), pass = raw('password');
     if (!ssid) return '';
     const enc = v('encryption');
     let s = `WIFI:T:${enc};S:${escWifi(ssid)};`;
-    if (enc !== 'nopass' && v('password')) s += `P:${escWifi(v('password'))};`;
+    if (enc !== 'nopass' && pass) s += `P:${escWifi(pass)};`;
     if (v('hidden')) s += 'H:true;';
     return s + ';';
   },
@@ -99,8 +119,13 @@ const BUILDERS = {
     return n ? 'tel:' + n.replace(/[\s()-]/g, '') : '';
   },
   geo() {
-    const lat = parseFloat(v('lat')), lng = parseFloat(v('lng'));
-    if (Number.isNaN(lat) || Number.isNaN(lng)) return '';
+    const la = v('lat'), lo = v('lng');
+    // Until both are filled in (a lone sign or point is a number still being typed), show the sample.
+    const typing = (s) => /^[+-]?\.?$/.test(s);
+    if (typing(la) || typing(lo)) return '';
+    const lat = geoNum(la, 90), lng = geoNum(lo, 180);
+    if (lat === null) throw new InputError('Latitude must be a decimal number from -90 to 90, such as -31.9523.');
+    if (lng === null) throw new InputError('Longitude must be a decimal number from -180 to 180, such as 115.8613.');
     return `geo:${lat},${lng}`;
   },
 };
@@ -240,7 +265,18 @@ function scheduleRender() {
 
 function render() {
   const type = activeType();
-  let payload = BUILDERS[type]();
+  let payload;
+  try {
+    payload = BUILDERS[type]();
+  } catch (err) {
+    if (!(err instanceof InputError)) throw err;
+    els.code.classList.add('stale');
+    els.health.innerHTML = '';
+    setStatus(err.message, 'bad');
+    current = null;
+    setButtons(false);
+    return;
+  }
   const isSample = !payload;
   if (isSample) payload = SAMPLE;
   const opts = styleOpts();
@@ -271,7 +307,13 @@ function render() {
       : (looksLikeUrl(v('text')) ? 'Opens as a link when scanned.' : 'Shown as text when scanned.');
   }
 
-  els.health.innerHTML = health(qr, opts, payload)
+  const items = health(qr, opts, payload);
+  // Kept as typed (see raw), so say so in case the space was a slip.
+  if (type === 'wifi' && !isSample) {
+    if (edgeSpace(raw('ssid'))) items.push(['warn', 'The network name starts or ends with a space. It is kept, because it is part of the name - delete it if it was a slip.']);
+    if (v('encryption') !== 'nopass' && edgeSpace(raw('password'))) items.push(['warn', 'The password starts or ends with a space. It is kept, because it is part of the password - delete it if it was a slip.']);
+  }
+  els.health.innerHTML = items
     .map(([lvl, text]) => `<li class="${lvl}">${text}</li>`).join('');
 
   setStatus('');
@@ -404,12 +446,24 @@ document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); downloadSvg(); }
 });
 
-// ?url=… / ?text=… prefill, so the generator can be linked to directly.
-(function prefill() {
-  const q = new URLSearchParams(location.search);
-  const pre = q.get('url') || q.get('text');
-  if (pre) { $('input[name="type"][value="text"]').checked = true; $('textarea[name="text"]').value = pre; }
-})();
+// #url=… / #text=… prefill, so the generator can be linked to directly. The fragment is the
+// preferred form: browsers never send it to the server, so the content stays out of request
+// logs and the service worker's cache. The older ?url=… / ?text=… links still work; they are
+// moved into the fragment once read, so a reload does not send them again.
+function prefill() {
+  const fromHash = /^#(url|text)=/.test(location.hash);
+  const q = new URLSearchParams(fromHash ? location.hash.slice(1) : location.search);
+  const key = q.get('url') ? 'url' : 'text';
+  const pre = q.get(key);
+  if (!pre) return false;
+  $('input[name="type"][value="text"]').checked = true;
+  $('textarea[name="text"]').value = pre;
+  if (!fromHash) history.replaceState(null, '', `${location.pathname}#${key}=${encodeURIComponent(pre)}`);
+  return true;
+}
+prefill();
+// A #text= link opened in a tab already showing the page changes only the fragment: no reload.
+window.addEventListener('hashchange', () => { if (prefill()) { showType('text'); render(); } });
 
 loadPrefs();
 els.fgOut.value = els.fg.value; els.bgOut.value = els.bg.value;

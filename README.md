@@ -22,7 +22,12 @@ error-correction level L–H ("damage tolerance"). Output as SVG (any size, for 
 A **"Will it scan?"** readout checks the things that actually make codes fail: contrast ratio,
 inverted colours (light-on-dark), and the minimum print size / scan distance for that exact code.
 
-`?url=…` or `?text=…` in the address prefills the generator, so it can be linked to directly.
+`#url=…` or `#text=…` after the address prefills the generator, so it can be linked to directly.
+The fragment never reaches the server. The older `?url=…` / `?text=…` form still works, but a query
+is sent to the server (and can appear in its logs) when the link is opened, so the page moves it
+into the fragment once read, and the service worker does not cache those URLs. Don't put a
+password or anything else private in a prefill link: whoever has the link, and the browser
+history, can read it.
 
 ## How it works
 

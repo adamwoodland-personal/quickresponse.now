@@ -8,9 +8,12 @@
 //  - Images/icons: CACHE-FIRST.
 //  - Cross-origin requests (Google Fonts) are not intercepted — offline, the
 //    display fonts fall back to system sans-serif.
+//  - A navigation with a query (the older ?url= / ?text= prefill links) is
+//    never stored: its URL can carry what someone is encoding, and the cache
+//    is keyed on it. Offline, such a link gets the cached shell instead.
 //  - Bump CACHE on deploys that change any precached file (activate deletes
 //    every other cache version).
-const CACHE = 'qrn-v3';
+const CACHE = 'qrn-v4';
 const CORE = [
 	'/',
 	'/index.html',
@@ -39,7 +42,9 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
 	const req = e.request;
-	if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+	const url = new URL(req.url);
+	if (req.method !== 'GET' || url.origin !== location.origin) return;
+	const keep = !(req.mode === 'navigate' && url.search);
 
 	if (req.destination === 'image') {
 		e.respondWith(
@@ -57,7 +62,7 @@ self.addEventListener('fetch', (e) => {
 	e.respondWith(
 		fetch(req)
 			.then((res) => {
-				if (res.ok) {
+				if (res.ok && keep) {
 					const copy = res.clone();
 					caches.open(CACHE).then((c) => c.put(req, copy));
 				}
