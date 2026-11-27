@@ -22,7 +22,7 @@ error-correction level L–H ("damage tolerance"). Output as SVG (any size, for 
 A **"Will it scan?"** readout checks the things that actually make codes fail: contrast ratio,
 inverted colours (light-on-dark), and the minimum print size / scan distance for that exact code.
 
-`#url=…` or `#text=…` after the address prefills the generator, so it can be linked to directly.
+`#url=…` or `#text=…` after the address prefills the generator, so it can be linked to directly. `#wifi`, `#contact`, `#email`, `#sms`, `#phone` or `#geo` opens it on that type, with nothing filled in.
 The fragment never reaches the server. The older `?url=…` / `?text=…` form still works, but a query
 is sent to the server (and can appear in its logs) when the link is opened, so the page moves it
 into the fragment once read, and the service worker does not cache those URLs. Don't put a
@@ -50,6 +50,10 @@ history, can read it.
 A QR code is just a picture: the modules *are* the encoded text. There is no server between the
 code and the content, so there is nothing to host, expire, or charge for. Services whose "free"
 codes stop working route them through their own redirect — that is how they can switch them off.
+
+## Guides
+
+Two static pages explain the ideas behind the generator: `do-qr-codes-expire/` (static vs dynamic QR codes) and `wifi-qr-code/` (making and scanning Wi-Fi codes). They and `404.html` share `guide.css`; `img/` holds example codes made by the generator itself, a diagram and a screenshot.
 
 ## Licence
 

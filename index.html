@@ -47,7 +47,10 @@
     "browserRequirements": "Requires JavaScript",
     "inLanguage": "en-GB",
     "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+"image": "https://quickresponse.now/og-image.png",
+"screenshot": "https://quickresponse.now/img/quickresponse-generator-wifi.jpg",
+"author": { "@type": "Person", "name": "Adam Woodland", "url": "https://adamwoodland.com/" }
   }
   </script>
   <script type="application/ld+json">
@@ -58,17 +61,42 @@
       {
         "@type": "Question",
         "name": "Do QR codes expire?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. A QR code is just a picture that encodes your text or link directly, so there is nothing to expire. Sites that say a free code will stop working route it through their own redirect server so they can charge you later. Codes made on quickresponse.now point straight at your content." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A QR code is just a picture that encodes your text or link directly, so there is nothing to expire. Sites that say a free code will stop working route it through their own redirect server so they can charge you later. Codes made on quickresponse.now point straight at your content."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What's the difference between static and dynamic QR codes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A static code holds your link or text in its pattern, so it works for as long as the link does. A dynamic code holds a short link to the maker's server, which sends people on to your page: the destination can be changed and scans counted, but the code stops working if that server stops forwarding it. Every code made here is static. More on static and dynamic codes."
+        }
       },
       {
         "@type": "Question",
         "name": "Is what I type uploaded anywhere?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. The code is generated in your browser. What you type is never sent to a server or stored, and the page keeps working with your internet connection switched off." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The code is generated in your browser. What you type is never sent to a server or stored, and the page keeps working with your internet connection switched off."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I make a QR code for Wi-Fi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose Wi-Fi, enter the network name, security type and password, and guests can scan the code to join without typing anything. How Wi-Fi QR codes work."
+        }
       },
       {
         "@type": "Question",
         "name": "How big should I print a QR code, and which file should I use?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Phones scan comfortably from about ten times the code's width: a 2 cm code from 20 cm, a 30 cm code from across a room. Keep the clear margin around it. Use SVG for print (it scales without blurring) and PNG for screens and documents." }
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Phones scan comfortably from about ten times the code's width: a 2 cm code from 20 cm, a 30 cm code from across a room. Keep the clear margin around it. Use SVG for print (it scales without blurring) and PNG for screens and documents."
+        }
       }
     ]
   }
@@ -257,7 +285,7 @@
   <ul>
     <li><h3>Link QR code</h3><p>Opens a web page — a menu, a form, a video, your booking page.</p></li>
     <li><h3>Text QR code</h3><p>Shows a message, a serial number, a reference — anything up to a few thousand characters.</p></li>
-    <li><h3>Wi‑Fi QR code</h3><p>Guests scan to join your network without typing the password. Works with iPhone and Android cameras.</p></li>
+    <li><h3><a href="/wifi-qr-code/">Wi‑Fi QR code</a></h3><p>Guests scan to join your network without typing the password. Works with iPhone and Android cameras.</p></li>
     <li><h3>Contact (vCard) QR code</h3><p>Saves your name, number, email and company to their phone in one tap — a business card that never runs out.</p></li>
     <li><h3>Email QR code</h3><p>Opens a new email to you with the subject and message already filled in.</p></li>
     <li><h3>SMS QR code</h3><p>Opens a text message to a number with the wording ready to send.</p></li>
@@ -269,7 +297,7 @@
 <section class="about">
   <div>
     <h2>Why is this free?</h2>
-    <p>A QR code is just a picture — the squares <em>are</em> your link or text. That makes these <strong>static</strong> codes: there is no server in between, so nothing to host, nothing to expire, nothing to charge for. Sites whose "free" codes stop working after a week issue <strong>dynamic</strong> codes routed through their own redirect — that is how they switch them off, and how they count every scan. Codes made here point straight at your content, carry no watermark, and are never tracked.</p>
+    <p>A QR code is just a picture — the squares <em>are</em> your link or text. That makes these <strong>static</strong> codes: there is no server in between, so nothing to host, nothing to expire, nothing to charge for. Sites whose "free" codes stop working after a week issue <a href="/do-qr-codes-expire/"><strong>dynamic</strong> codes</a> routed through their own redirect — that is how they switch them off, and how they count every scan. Codes made here point straight at your content, carry no watermark, and are never tracked.</p>
   </div>
   <div>
     <h2>What happens to what I type?</h2>
@@ -281,9 +309,28 @@
   </div>
 </section>
 
+<!-- Keep these word for word the same as the FAQPage JSON-LD in <head> (ReferenceFiles/quickresponse-seo/faq-sync.js). -->
+<section class="faq" id="faq" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">Questions</h2>
+  <div class="faq-list">
+    <div><h3>Do QR codes expire?</h3>
+    <p>No. A QR code is just a picture that encodes your text or link directly, so there is nothing to expire. Sites that say a free code will stop working route it through their own redirect server so they can charge you later. Codes made on quickresponse.now point straight at your content.</p></div>
+    <div><h3>What's the difference between static and dynamic QR codes?</h3>
+    <p>A static code holds your link or text in its pattern, so it works for as long as the link does. A dynamic code holds a short link to the maker's server, which sends people on to your page: the destination can be changed and scans counted, but the code stops working if that server stops forwarding it. Every code made here is static. <a href="/do-qr-codes-expire/">More on static and dynamic codes</a>.</p></div>
+    <div><h3>Is what I type uploaded anywhere?</h3>
+    <p>No. The code is generated in your browser. What you type is never sent to a server or stored, and the page keeps working with your internet connection switched off.</p></div>
+    <div><h3>Can I make a QR code for Wi-Fi?</h3>
+    <p>Yes. Choose Wi-Fi, enter the network name, security type and password, and guests can scan the code to join without typing anything. <a href="/wifi-qr-code/">How Wi-Fi QR codes work</a>.</p></div>
+    <div><h3>How big should I print a QR code, and which file should I use?</h3>
+    <p>Phones scan comfortably from about ten times the code's width: a 2 cm code from 20 cm, a 30 cm code from across a room. Keep the clear margin around it. Use SVG for print (it scales without blurring) and PNG for screens and documents.</p></div>
+  </div>
+</section>
+
 <footer>
   <p>No accounts, no adverts, no expiry. Open source under the MIT licence; encoder by <a href="https://github.com/kazuhikoarase/qrcode-generator">Kazuhiko Arase</a>.</p>
   <p>More free tools at <a href="https://games.adamwoodland.com/">Adam's Arcade</a> · Made by <a href="https://adamwoodland.com/">Adam Woodland</a> · <a href="mailto:adam@quickresponse.now">adam@quickresponse.now</a></p>
+  <p>Guides: <a href="/do-qr-codes-expire/">Do QR codes expire?</a> · <a href="/wifi-qr-code/">Wi-Fi QR codes</a></p>
+  <p>QR Code is a registered trademark of DENSO WAVE INCORPORATED in Japan and other countries.</p>
   <p>Design, code and content developed with the assistance of AI (Anthropic Claude).</p>
 </footer>
 

@@ -13,10 +13,14 @@
 //    is keyed on it. Offline, such a link gets the cached shell instead.
 //  - Bump CACHE on deploys that change any precached file (activate deletes
 //    every other cache version).
-const CACHE = 'qrn-v4';
+const CACHE = 'qrn-v5';
+// "/" and folder URLs only, never ".../index.html": since 2026-11-27 those 301 to their folder, and a cached
+// redirect cannot be served for a navigation (Chromium refuses it), which would break the offline fallback below.
 const CORE = [
 	'/',
-	'/index.html',
+	'/do-qr-codes-expire/',
+	'/wifi-qr-code/',
+	'/guide.css',
 	'/styles.css',
 	'/app.js',
 	'/qrcode.js',
@@ -72,7 +76,7 @@ self.addEventListener('fetch', (e) => {
 				const hit = await caches.match(req);
 				if (hit) return hit;
 				if (req.mode === 'navigate') {
-					const shell = await caches.match('/index.html');
+					const shell = await caches.match('/');
 					if (shell) return shell;
 				}
 				return Response.error();

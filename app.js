@@ -464,6 +464,17 @@ function prefill() {
 prefill();
 // A #text= link opened in a tab already showing the page changes only the fragment: no reload.
 window.addEventListener('hashchange', () => { if (prefill()) { showType('text'); render(); } });
+// #wifi, #contact, #email, #sms, #phone, #geo or #text opens the generator on that type, so a guide can link
+// straight to it (SEO batch 3, 2026-11-27). Only the type is chosen: nothing is filled in.
+function typeFromHash() {
+  const t = location.hash.slice(1);
+  const r = /^[a-z]+$/.test(t) && $(`input[name="type"][value="${t}"]`);
+  if (!r) return false;
+  r.checked = true;
+  return true;
+}
+typeFromHash();
+window.addEventListener('hashchange', () => { if (typeFromHash()) { showType(activeType()); render(); } });
 
 loadPrefs();
 els.fgOut.value = els.fg.value; els.bgOut.value = els.bg.value;

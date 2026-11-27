@@ -363,6 +363,27 @@ select { appearance: none; -webkit-appearance: none; padding-right: 36px;
 .about p { color: var(--ink-2); font-size: 14.5px; }
 .about strong, .about em { color: var(--ink); font-style: normal; }
 
+/* Questions: the visible FAQ that the FAQPage markup mirrors (SEO batch 1, 2026-11-27) */
+.faq {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+  border-top: 1px solid var(--line);
+}
+.faq h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+.faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; }
+@media (max-width: 760px) { .faq-list { grid-template-columns: 1fr; } }
+.faq h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+.faq p { color: var(--ink-2); font-size: 14.5px; }
+.faq a, .about a, .encode h3 a { color: inherit; }
+footer a { display: inline-block; padding: 3px 0; }
+
 footer {
   max-width: 1120px;
   margin: 0 auto;
@@ -374,7 +395,7 @@ footer p + p { margin-top: 4px; }
 
 /* ── PRINT: just the code, centred, big ── */
 @media print {
-  .top, .controls, .sample-note, .health, .actions, .status, .encode, .about, footer, .vf { display: none !important; }
+  .top, .controls, .sample-note, .health, .actions, .status, .encode, .about, .faq, footer, .vf { display: none !important; }
   body { background: #fff; color: #000; }
   .bench { display: block; padding: 0; max-width: none; }
   .preview { position: static; }

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Static and dynamic QR codes</title>
+  <desc id="d">A static code takes the phone straight to your page. A dynamic code takes the phone to the code maker's redirect server first, which then sends it on to your page; if that server stops forwarding, the code stops working.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#0b0b0c"/>
+    </marker>
+  </defs>
+  <rect width="680" height="300" rx="14" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#0b0b0c">
+    <text x="24" y="40" font-size="17" font-weight="700">Static</text>
+    <text x="24" y="60" font-size="13" fill="#5d5d63">The link is in the pattern itself</text>
+    <rect x="24" y="76" width="130" height="50" rx="9" fill="#f4f4f2" stroke="#0b0b0c" stroke-width="1.5"/>
+    <text x="89" y="106" font-size="14" text-anchor="middle">Phone scans</text>
+    <rect x="496" y="76" width="160" height="50" rx="9" fill="#ffc800" stroke="#0b0b0c" stroke-width="1.5"/>
+    <text x="576" y="106" font-size="14" text-anchor="middle" font-weight="600">Your page</text>
+    <path d="M160 101H488" stroke="#0b0b0c" stroke-width="2" marker-end="url(#a)"/>
+
+    <text x="24" y="176" font-size="17" font-weight="700">Dynamic</text>
+    <text x="24" y="196" font-size="13" fill="#5d5d63">The pattern holds a short link to the maker's server</text>
+    <rect x="24" y="212" width="130" height="50" rx="9" fill="#f4f4f2" stroke="#0b0b0c" stroke-width="1.5"/>
+    <text x="89" y="242" font-size="14" text-anchor="middle">Phone scans</text>
+    <rect x="252" y="212" width="176" height="50" rx="9" fill="#f4f4f2" stroke="#0b0b0c" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="340" y="235" font-size="14" text-anchor="middle">Maker's redirect</text>
+    <text x="340" y="252" font-size="12" text-anchor="middle" fill="#5d5d63">can be switched off</text>
+    <rect x="496" y="212" width="160" height="50" rx="9" fill="#ffc800" stroke="#0b0b0c" stroke-width="1.5"/>
+    <text x="576" y="242" font-size="14" text-anchor="middle" font-weight="600">Your page</text>
+    <path d="M160 237H244" stroke="#0b0b0c" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M434 237H488" stroke="#0b0b0c" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+</svg>
