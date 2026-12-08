@@ -1,5 +1,5 @@
 /* quickresponse.now guide pages (/do-qr-codes-expire/, /wifi-qr-code/) and the 404 page.
-   The site's tokens and fonts, none of the generator. Strict CSP: every style lives here. */
+   The site's tokens and fonts; the generator's own styles are in generator.css. Strict CSP: every style lives here. */
 :root {
   --paper: #ffffff;
   --paper-2: #f4f4f2;
@@ -69,4 +69,36 @@ footer a { display: inline-block; padding: 3px 0; }
   body { font-size: 16px; }
   h1 { font-size: 28px; }
   h2 { font-size: 19px; }
+}
+
+/* The Wi-Fi generator on /wifi-qr-code/ (2026-12-09). generator.css styles its parts exactly as on the
+   home page; these supply what styles.css gives them there (the extra tokens, a reset, the ::before box
+   model, 16px text), and the page's own layout: a card, fields beside the code from 700 px. */
+:root { --paper-3: #e9e9e6; --focus-ink: #0b0b0c; --ok: #178a43; --warn: #c2410c; --bad: #b91c1c; --radius: 10px; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper-3: #232327; --ok: #34c26b; --warn: #f0873a; --bad: #f05252; }
+}
+:where(.gen) * { margin: 0; padding: 0; }
+.gen *::before, .gen *::after { box-sizing: border-box; }
+.gen :where(p, ul, li) { margin: 0; }
+.gen { margin: 20px 0 8px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.5; }
+.gen h2 { margin: 0 0 16px; }
+.gen-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.gen .viewfinder { max-width: 300px; padding: 26px; }
+.gen .fields .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+@media (min-width: 700px) {
+  .gen-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); align-items: start; }
+}
+@media (max-width: 520px) {
+  .gen { padding: 16px; }
+}
+/* Print: the article, without the generator; or, from the generator's Print button (app.js adds
+   .print-code to <body> until the print dialog closes), just the code, as on the home page. */
+@media print {
+  body:not(.print-code) .gen { display: none; }
+  .print-code .top, .print-code footer, .print-code article > :not(.gen), .print-code .gen h2 { display: none !important; }
+  .print-code { background: #fff; color: #000; }
+  .print-code .gen { border: 0; padding: 0; margin: 0; }
+  .print-code .gen .viewfinder { max-width: none; padding: 0; }
+  .print-code .gen-grid { display: block; }
 }

@@ -31,8 +31,9 @@ history, can read it.
 
 ## How it works
 
-- A single static page: `index.html`, `styles.css`, `app.js`. No build step, no backend, no
-  analytics scripts.
+- A single static page: `index.html`, `styles.css` (the page) and `generator.css` (the generator
+  itself), `app.js`. No build step, no backend, no analytics scripts. `wifi-qr-code/` carries the
+  same generator, Wi-Fi only (`<form data-only="wifi">`), with the same `app.js` and `generator.css`.
 - Encoding is done by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator)
   by Kazuhiko Arase (MIT), vendored as `qrcode.js`. The module matrix it produces is rendered by
   this project's own painter into SVG (for the preview and SVG download) and onto a canvas (for

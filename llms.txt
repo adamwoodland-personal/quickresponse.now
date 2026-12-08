@@ -11,8 +11,8 @@ Technical: static pages (the generator plus two guides), MIT-licensed, installab
 ## Links
 
 - [Generator](https://quickresponse.now/): the app itself
-- [Do QR codes expire?](https://quickresponse.now/do-qr-codes-expire/): static vs dynamic QR codes - why a QR code itself never expires, why some generators' dynamic codes stop working when their redirect is switched off, how to tell which kind you have, and what to do about a dead printed code
-- [Wi-Fi QR code generator](https://quickresponse.now/wifi-qr-code/): how to make a Wi-Fi QR code (the WIFI: format, with a worked example), how iPhone and Android guests scan it, and how to keep it safe (the password is readable from the code). `https://quickresponse.now/#wifi` opens the generator on the Wi-Fi tab (also #contact, #email, #sms, #phone, #geo)
+- [Do QR codes expire?](https://quickresponse.now/do-qr-codes-expire/): static vs dynamic QR codes - why a QR code itself never expires, why some generators' dynamic codes stop working when their redirect is switched off, how to tell which kind you have, what to do about a dead print, how long a code lasts and whether it can be reuseded code
+- [Wi-Fi QR code generator](https://quickresponse.now/wifi-qr-code/): a Wi-Fi QR code generator on the page itself (network name, password, security type, hidden network; the same downloads, copy and print as the main generator), then how to make a Wi-Fi QR code (the WIFI: format, with a worked example), how iPhone and Android guests scan it, and how to keep it safe (the password is readable from the code). `https://quickresponse.now/#wifi` opens the generator on the Wi-Fi tab (also #contact, #email, #sms, #phone, #geo)
 - [Link a pre-filled code](https://quickresponse.now/#url=https://example.com): `#url=` or `#text=` after the address prefills the generator; the fragment is never sent to the server. The older `?url=` / `?text=` query form still works but does reach the server. Never put passwords or other secrets in a prefill link
 
 ## Related

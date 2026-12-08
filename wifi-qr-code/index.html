@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wi-Fi QR code generator: guests join without typing | quickresponse.now</title>
-<meta name="description" content="Make a free QR code for your Wi-Fi: guests scan it and join without typing the password. Made in your browser, nothing uploaded. How it works and how to keep it safe.">
+<meta name="description" content="Make a free QR code for your Wi-Fi on this page: guests scan it and join without typing the password. Made in your browser, and nothing is uploaded.">
 <link rel="canonical" href="https://quickresponse.now/wifi-qr-code/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://quickresponse.now/wifi-qr-code/">
@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/generator.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,7 +41,7 @@
   "mainEntityOfPage": "https://quickresponse.now/wifi-qr-code/",
   "image": ["https://quickresponse.now/og-wifi-qr-code.jpg", "https://quickresponse.now/img/quickresponse-generator-wifi.jpg"],
   "datePublished": "2026-11-27",
-  "dateModified": "2026-11-27",
+  "dateModified": "2026-12-09",
   "inLanguage": "en-GB",
   "author": { "@type": "Person", "name": "Adam Woodland", "url": "https://adamwoodland.com/" },
   "publisher": { "@type": "Person", "name": "Adam Woodland", "url": "https://adamwoodland.com/" },
@@ -98,7 +99,7 @@
 }
   </script>
 </head>
-<body>
+<body class="has-gen">
 <header class="top">
   <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26"><span>quickresponse<span class="tld">.now</span></span></a>
   <nav aria-label="Pages"><a href="/">Generator</a><a href="/do-qr-codes-expire/">Do QR codes expire?</a><a href="/wifi-qr-code/" aria-current="page">Wi-Fi QR codes</a></nav>
@@ -108,12 +109,118 @@
 <article>
   <h1>Wi-Fi QR code generator</h1>
   <p class="lede">Put your Wi-Fi in a QR code and guests can join by scanning it, with no spelling out the network name or reading the password aloud. It's free, it's made in your browser so nothing you type is uploaded, and like every code made here it never expires.</p>
-  <p><a class="cta" href="/#wifi">Make your Wi-Fi QR code</a></p>
-  <p class="updated">Updated 27 November 2026</p>
+  <p class="updated">Updated 9 December 2026</p>
+
+  <!-- The generator, as on the home page's Wi-Fi tab: the same app.js, qrcode.js and generator.css (2026-12-09). -->
+  <section class="gen" id="generator" aria-labelledby="genTitle">
+    <h2 id="genTitle">Make your Wi-Fi QR code</h2>
+    <div class="gen-grid">
+      <div class="controls">
+        <form class="fields-wrap" id="fields" data-only="wifi" autocomplete="off">
+
+          <div class="fields" data-type="wifi">
+            <label class="field">
+              <span class="field-label">Network name</span>
+              <input type="text" name="ssid" placeholder="MyHomeWiFi" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="field-label">Password</span>
+              <input type="text" name="password" placeholder="Leave blank for an open network" spellcheck="false" />
+            </label>
+            <div class="row">
+              <label class="field">
+                <span class="field-label">Security</span>
+                <select name="encryption">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">None (open)</option>
+                </select>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="hidden" />
+                <span>Hidden network</span>
+              </label>
+            </div>
+            <p class="hint">Scanning joins the network — no typing the password.</p>
+          </div>
+
+          <details class="style" id="style">
+            <summary>Style</summary>
+            <div class="style-body">
+              <div class="row">
+                <label class="field colour">
+                  <span class="field-label">Code colour</span>
+                  <span class="colour-well"><input type="color" name="fg" value="#0b0b0c" /><output id="fgOut">#0b0b0c</output></span>
+                </label>
+                <label class="field colour">
+                  <span class="field-label">Background</span>
+                  <span class="colour-well"><input type="color" name="bg" value="#ffffff" /><output id="bgOut">#ffffff</output></span>
+                </label>
+              </div>
+              <div class="swatches" role="group" aria-label="Colour presets">
+                <button type="button" class="swatch" data-c="#0b0b0c" aria-label="Black"></button>
+                <button type="button" class="swatch" data-c="#1f2a44" aria-label="Navy"></button>
+                <button type="button" class="swatch" data-c="#14532d" aria-label="Forest"></button>
+                <button type="button" class="swatch" data-c="#7f1d1d" aria-label="Maroon"></button>
+                <button type="button" class="swatch" data-c="#4c1d95" aria-label="Violet"></button>
+                <button type="button" class="swatch" data-c="#0c4a6e" aria-label="Petrol"></button>
+                <button type="button" class="swap" id="swap">Swap</button>
+              </div>
+
+              <div class="row">
+                <fieldset class="seg">
+                  <legend>Shape</legend>
+                  <label><input type="radio" name="shape" value="square" checked /><span>Square</span></label>
+                  <label><input type="radio" name="shape" value="rounded" /><span>Rounded</span></label>
+                  <label><input type="radio" name="shape" value="dots" /><span>Dots</span></label>
+                </fieldset>
+                <label class="field">
+                  <span class="field-label">Damage tolerance</span>
+                  <select name="ecc">
+                    <option value="L">Low — 7%, smallest code</option>
+                    <option value="M" selected>Standard — 15%</option>
+                    <option value="Q">High — 25%</option>
+                    <option value="H">Highest — 30%, for small or rough prints</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </details>
+        </form>
+      </div>
+
+      <div class="preview" aria-label="Your Wi-Fi QR code">
+        <div class="viewfinder" id="viewfinder">
+          <span class="vf tl" aria-hidden="true"></span><span class="vf tr" aria-hidden="true"></span>
+          <span class="vf bl" aria-hidden="true"></span><span class="vf br" aria-hidden="true"></span>
+          <div class="code" id="code" role="img" aria-label="QR code preview"></div>
+        </div>
+        <p class="sample-note" id="sampleNote">Sample code — add your content to replace it.</p>
+
+        <ul class="health" id="health" aria-label="Will it scan?"></ul>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="dlSvg">Download SVG</button>
+          <span class="btn-split">
+            <button type="button" class="btn" id="dlPng">Download PNG</button>
+            <select id="pngSize" aria-label="PNG size in pixels">
+              <option value="512">512 px</option>
+              <option value="1024" selected>1024 px</option>
+              <option value="2048">2048 px</option>
+              <option value="4096">4096 px</option>
+            </select>
+          </span>
+          <button type="button" class="btn" id="copyPng">Copy image</button>
+          <button type="button" class="btn" id="printBtn">Print</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
 
   <h2 id="make">How to make one</h2>
   <ol>
-    <li>Open the generator on the Wi-Fi tab.</li>
+    <li>Use the form above, or the Wi-Fi tab of the generator on the home page.</li>
     <li>Type the network name exactly as your phone shows it: capitals, spaces and all.</li>
     <li>Type the password, and choose the security type. Most home and business networks are WPA, WPA2 or WPA3; choose None only for an open network.</li>
     <li>If the network doesn't broadcast its name, tick Hidden network.</li>
@@ -162,7 +269,7 @@
     <p>Yes. A QR scanner can show the code's text, password included. Treat the printed code like the password itself, and use a guest network for visitors.</p>
   </section>
 
-  <p><a class="cta" href="/#wifi">Make your Wi-Fi QR code</a></p>
+  <p><a class="cta" href="#generator">Make your Wi-Fi QR code</a></p>
 
   <h2 id="sources">Sources</h2>
   <ul class="sources">
@@ -178,5 +285,7 @@
   <p>QR Code is a registered trademark of DENSO WAVE INCORPORATED in Japan and other countries.</p>
   <p>Design, code and content developed with the assistance of AI (Anthropic Claude).</p>
 </footer>
+<script src="/qrcode.js" defer></script>
+<script src="/app.js" defer></script>
 </body>
 </html>

@@ -137,7 +137,12 @@ const FILE_HINT = {
   geo: () => `${v('lat')}_${v('lng')}`,
 };
 
-function activeType() { return $('input[name="type"]:checked').value; }
+// The home page picks the type with its tabs; a page with one generator only (/wifi-qr-code/) names it
+// on the form instead: <form id="fields" data-only="wifi"> (2026-12-09).
+function activeType() {
+  const r = $('input[name="type"]:checked');
+  return r ? r.value : els.form.dataset.only;
+}
 
 // ---- rendering -----------------------------------------------------------
 
@@ -412,7 +417,8 @@ function savePrefs() {
 function showType(type) {
   for (const box of $$('.fields')) box.hidden = box.dataset.type !== type;
   const first = $(`.fields[data-type="${type}"] input, .fields[data-type="${type}"] textarea`);
-  if (first && !('ontouchstart' in window)) first.focus();
+  // Not on a guide page's form: a reader arriving there should not have the page scrolled to it.
+  if (first && !('ontouchstart' in window) && !els.form.dataset.only) first.focus();
 }
 
 for (const r of $$('input[name="type"]')) {
@@ -440,7 +446,10 @@ els.pngSize.addEventListener('change', savePrefs);
 $('#dlSvg').addEventListener('click', downloadSvg);
 $('#dlPng').addEventListener('click', downloadPng);
 $('#copyPng').addEventListener('click', copyPng);
-$('#printBtn').addEventListener('click', () => window.print());
+// The Wi-Fi guide page prints just the code from this button and the article otherwise: guide.css keys
+// on .print-code, which is on <body> only until the print dialog closes. The home page always prints the code.
+$('#printBtn').addEventListener('click', () => { document.body.classList.add('print-code'); window.print(); });
+window.addEventListener('afterprint', () => document.body.classList.remove('print-code'));
 
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); downloadSvg(); }
@@ -451,6 +460,7 @@ document.addEventListener('keydown', (e) => {
 // logs and the service worker's cache. The older ?url=… / ?text=… links still work; they are
 // moved into the fragment once read, so a reload does not send them again.
 function prefill() {
+  if (!$('textarea[name="text"]')) return false; // a page without the Link or text type
   const fromHash = /^#(url|text)=/.test(location.hash);
   const q = new URLSearchParams(fromHash ? location.hash.slice(1) : location.search);
   const key = q.get('url') ? 'url' : 'text';
@@ -486,5 +496,5 @@ render();
 // immediately, cache covers offline) and images cache-first. Registered
 // only where service workers exist; localhost is allowed for testing.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => { /* PWA is optional — the site works without it */ });
+  navigator.serviceWorker.register('/sw.js').catch(() => { /* PWA is optional — the site works without it */ });
 }
