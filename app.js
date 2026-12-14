@@ -130,13 +130,6 @@ const BUILDERS = {
   },
 };
 
-const FILE_HINT = {
-  text: () => v('text'), wifi: () => v('ssid'),
-  contact: () => [v('first'), v('last')].filter(Boolean).join('-'),
-  email: () => v('to'), sms: () => v('smsnum'), phone: () => v('phone'),
-  geo: () => `${v('lat')}_${v('lng')}`,
-};
-
 // The home page picks the type with its tabs; a page with one generator only (/wifi-qr-code/) names it
 // on the form instead: <form id="fields" data-only="wifi"> (2026-12-09).
 function activeType() {
@@ -343,10 +336,13 @@ function setButtons(enabled) {
 
 // ---- export -------------------------------------------------------------
 
+// The name says only what kind of code it is (qr-link.png, qr-wifi.svg, qr-contact.png), never what it holds:
+// a download name lands in the browser's download list and wherever the file is attached (2026-12-14; before,
+// up to 40 characters of the content went in it). The browser numbers a repeat, as in "qr-wifi (1).png".
 function filename(ext) {
-  const hint = (FILE_HINT[current.type]() || 'code')
-    .replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 40).toLowerCase();
-  return `qr-${current.isSample ? 'sample' : current.type}-${hint || 'code'}.${ext}`;
+  const kind = current.isSample ? 'sample'
+    : current.type === 'text' ? (looksLikeUrl(current.payload) ? 'link' : 'text') : current.type;
+  return `qr-${kind}.${ext}`;
 }
 
 function download(blob, name) {

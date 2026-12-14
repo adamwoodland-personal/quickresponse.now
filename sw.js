@@ -13,7 +13,7 @@
 //    is keyed on it. Offline, such a link gets the cached shell instead.
 //  - Bump CACHE on deploys that change any precached file (activate deletes
 //    every other cache version).
-const CACHE = 'qrn-v7';
+const CACHE = 'qrn-v8';
 // "/" and folder URLs only, never ".../index.html": since 2026-11-27 those 301 to their folder, and a cached
 // redirect cannot be served for a navigation (Chromium refuses it), which would break the offline fallback below.
 const CORE = [
@@ -49,7 +49,11 @@ self.addEventListener('fetch', (e) => {
 	const req = e.request;
 	const url = new URL(req.url);
 	if (req.method !== 'GET' || url.origin !== location.origin) return;
-	const keep = !(req.mode === 'navigate' && url.search);
+	// A page is stored and looked up under its address without the query or the "#" part (2026-12-14): the
+	// QR's content rides in the address (#url=…, or ?url=… in an old link) and must not stay in Cache Storage,
+	// where Chromium and Firefox keep the full address of each stored request. The page is the same file
+	// whatever the address carries, so that copy also serves any such link offline.
+	const key = req.mode === 'navigate' ? url.origin + url.pathname : req;
 
 	if (req.destination === 'image') {
 		e.respondWith(
@@ -67,14 +71,14 @@ self.addEventListener('fetch', (e) => {
 	e.respondWith(
 		fetch(req)
 			.then((res) => {
-				if (res.ok && keep) {
+				if (res.ok) {
 					const copy = res.clone();
-					caches.open(CACHE).then((c) => c.put(req, copy));
+					caches.open(CACHE).then((c) => c.put(key, copy));
 				}
 				return res;
 			})
 			.catch(async () => {
-				const hit = await caches.match(req);
+				const hit = await caches.match(key);
 				if (hit) return hit;
 				if (req.mode === 'navigate') {
 					const shell = await caches.match('/');
